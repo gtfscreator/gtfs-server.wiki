@@ -38,6 +38,7 @@ It provides a REST API to query gtfs data.
 * `/api/feeds/<feed-id>/routes/<route-id>/`
 * `/api/feeds/<feed-id>/routes.geojson/`
 * `/api/feeds/<feed-id>/routes.geojson/<route-id>/`
+* `/api/feeds/<feed-id>/routes/_rtype`: get the values of the field "rtype" present in db for a given feed.
 
 
 #### Trips:
@@ -63,3 +64,14 @@ Show stops with distance from a given point less than a given radius, in km (def
    examples: 
    * http://gtfs.inmagik.com/api/stops-near.geojson/9.2/45.483333/?radius=1
    * http://gtfs.inmagik.com/api/stops-near.geojson/9.2/45.483333/?radius=1&feed=2
+
+
+#### Active services
+Show services active on a particular date
+* `/api/services-active/<year>-<month>-<day>/[?feed=<feed-id>]`
+
+#### Active trips
+Show trips active on a particular date (trips which service is active)
+
+* `/api/trips-active/<year>-<month>-<day>/[?service__feed=<feed-id>]`
+
