@@ -5,7 +5,7 @@ It provides a REST API to query gtfs data.
 ## API ENDPOINTS
 ### ENTITIES API
 
-Feeds:
+#### Feeds:
 
 * `/api/feeds/`
 * `/api/feeds/<feed-id>/`
@@ -13,26 +13,26 @@ Feeds:
 * `/api/feeds-info/<feed-id>/`
 
 
-Agencies:
+#### Agencies:
 
 * `/api/agencies/<agency-id>/`
 * `/api/feeds/<feed-id>/agencies/`
 * `/api/feeds/<feed-id>/agencies/<agency-id>/`
 
 
-Services:
+#### Services:
 
 * `/api/feeds/<feed-id>/services/` 
 * `/api/feeds/<feed-id>/services/<service-id>/` (shows also service dates for this service)
 
 
-Services Dates:
+#### Services Dates:
 
 * `/api/feeds/<feed-id>/services/<service-id>/service_dates/`: service dates for a service
 * `/api/feeds/<feed-id>/service_dates/`: service dates for a feed (all services)
 
 
-Routes:
+#### Routes:
 
 * `/api/feeds/<feed-id>/routes/`
 * `/api/feeds/<feed-id>/routes/<route-id>/`
@@ -40,13 +40,13 @@ Routes:
 * `/api/feeds/<feed-id>/routes.geojson/<route-id>/`
 
 
-Trips:
+#### Trips:
 
 * `/api/feeds/<feed-id>/routes/<route-id>/trips/`: trips for a route
 * `/api/feeds/<feed-id>/trips/`: trips for a feed (all routes)
 
 
-Stops
+#### Stops
 
 * `/api/feeds/<feed-id>/stops/`
 * `/api/feeds/<feed-id>/stops/<stop-id>/`
