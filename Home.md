@@ -11,15 +11,25 @@ Feeds:
 * `/api/feeds-info/`
 * `/api/feeds-info/<feed-id>/`
 
+
 Agencies:
+
 * `/api/agencies/<agency-id>/`
 * `/api/feeds/<feed-id>/agencies/`
 * `/api/feeds/<feed-id>/agencies/<agency-id>/`
 
+
 Services:
 
-* `/api/feeds/<feed-id>/services/`
-* `/api/feeds/<feed-id>/services/<service-id>/`
+* `/api/feeds/<feed-id>/services/` 
+* `/api/feeds/<feed-id>/services/<service-id>/` (shows also service dates for this service)
+
+
+Services Dates:
+
+* `/api/feeds/<feed-id>/services/<service-id>/service_dates/`: service dates for a service
+* `/api/feeds/<feed-id>/service_dates/`: service dates for a feed (all services)
+
 
 Routes:
 
@@ -27,6 +37,7 @@ Routes:
 * `/api/feeds/<feed-id>/routes/<route-id>/`
 * `/api/feeds/<feed-id>/routes.geojson/`
 * `/api/feeds/<feed-id>/routes.geojson/<route-id>/`
+
 
 Stops
 
