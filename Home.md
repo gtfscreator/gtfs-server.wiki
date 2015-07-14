@@ -16,6 +16,10 @@ Agencies:
 * `/api/feeds/<feed-id>/agencies/`
 * `/api/feeds/<feed-id>/agencies/<agency-id>/`
 
+Services:
+
+* `/api/feeds/<feed-id>/services/`
+* `/api/feeds/<feed-id>/services/<service-id>/`
 
 Routes:
 
