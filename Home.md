@@ -57,8 +57,8 @@ It provides a REST API to query gtfs data.
 #### Stops search
 Show stops with distance from a given point less than a given radius, in km (defaults to 1km)
 
-* `/api/stops-near/<x>/<y>/[?radius=<radius>[&feed=<feed-id>]]`: lists all stops near (x,y), with distance less than radius (in km, default=1), optionally filtering by feed id.
-* `/api/stops-near.geojson/<x>/<y>/[?radius=<radius>[&feed=<feed-id>]]`: same as previous, with geojson results (not paginated)
+* `/api/stops-near/<x>/<y>/[?radius=<radius>][&feed=<feed-id>]`: lists all stops near (x,y), with distance less than radius (in km, default=1), optionally filtering by feed id.
+* `/api/stops-near.geojson/<x>/<y>/[?radius=<radius>][&feed=<feed-id>]`: same as previous, with geojson results (not paginated)
 
    examples: 
    * http://gtfs.inmagik.com/api/stops-near.geojson/9.2/45.483333/?radius=1
