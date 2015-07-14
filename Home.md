@@ -12,7 +12,7 @@ Feeds:
 * `/api/feeds-info/<feed-id>/`
 
 Agencies:
-
+* `/api/agencies/<agency-id>/`
 * `/api/feeds/<feed-id>/agencies/`
 * `/api/feeds/<feed-id>/agencies/<agency-id>/`
 
