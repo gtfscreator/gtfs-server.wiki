@@ -39,6 +39,12 @@ Routes:
 * `/api/feeds/<feed-id>/routes.geojson/<route-id>/`
 
 
+Trips:
+
+* `/api/feeds/<feed-id>/routes/<route-id>/trips/`: trips for a route
+* `/api/feeds/<feed-id>/trips/`: trips for a feed (all routes)
+
+
 Stops
 
 * `/api/feeds/<feed-id>/stops/`
