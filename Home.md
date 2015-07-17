@@ -5,58 +5,115 @@ It provides a REST API to query gtfs data.
 ## API ENDPOINTS
 ### ENTITIES API
 
-#### Feeds:
+#### Global through all GTFS on Server:
 
-* `/api/feeds/`
-* `/api/feeds/<feed-id>/`
+### Agency
+* `/api/agencies/`
+* `/api/agencies/{pk}/`
+
+### Stops
+* `/api/stops/`
+* `/api/rstops/{pk}/`
+
+* `/api/stops-active/{year}-{month}-{day}/`
+* `/api/stops-active-today/`
+
+* `/api/stops-near/{x}/{y}/`
+* `/api/stops-near.geojson/{x}/{y}/`
+
+### Routes
+* `/api/routes/`
+* `/api/routes/{pk}/`
+
+### Trips
+* `/api/trips/`
+* `/api/trips/{pk}/`
+
+* `/api/trips-active/{year}-{month}-{day}/`
+* `/api/trips-active-today/`
+
+### Stop_times
+* `/api/stop-times/`
+* `/api/stop-times/{pk}/`
+
+### Calendar
+* `/api/services/`
+* `/api/services/{pk}/`
+
+* `/api/services-active/{year}-{month}-{day}/`
+* `/api/services-active-today/`
+
+### Calendar_dates
+* `/api/service-dates/`
+* `/api/service-dates/{pk}/`
+
+### feed_info
 * `/api/feeds-info/`
-* `/api/feeds-info/<feed-id>/`
+* `/api/feeds-info/{pk}/`
 
 
-#### Agencies:
+### TODO
 
-* `/api/agencies/<agency-id>/`
-* `/api/feeds/<feed-id>/agencies/`
-* `/api/feeds/<feed-id>/agencies/<agency-id>/`
+Shapes, fare_attributes, fare_rules, frequencies, transfer, 
 
-
-#### Services:
-
-* `/api/feeds/<feed-id>/services/` 
-* `/api/feeds/<feed-id>/services/<service-id>/` (shows also service dates for this service)
+### Other (non le ho capite)
+* `/api/trajectories/{year}-{month}-{day}:{hour}/{bbox}/`
+* `/api/trajectories-now/{bbox}/`
+* `/api/trajectories-today/{hour}/{bbox}/`
 
 
-#### Services Dates:
 
-* `/api/feeds/<feed-id>/services/<service-id>/service_dates/`: service dates for a service
-* `/api/feeds/<feed-id>/service_dates/`: service dates for a feed (all services)
+#### Detail on specific Feed:
+* `/api/feeds/'
+* `/api/feeds/{pk}/'
+* `/api/feeds/{feed_pk}/agencies/'
+* `/api/feeds/{feed_pk}/agencies/{agency_id}/'
+* `/api/feeds/{feed_pk}/routes/'
+* `/api/feeds/{feed_pk}/routes/_rtype/'
+* `/api/feeds/{feed_pk}/routes/{route_id}/'
+* `/api/feeds/{feed_pk}/routes.geojson/'
+* `/api/feeds/{feed_pk}/routes.geojson/{route_id}/'
+* `/api/feeds/{feed_pk}/stops/'
+* `/api/feeds/{feed_pk}/stops/{stop_id}/'
+* `/api/feeds/{feed_pk}/stops.geojson/'
+* `/api/feeds/{feed_pk}/stops.geojson/{stop_id}/'
+* `/api/feeds/{feed_pk}/stop-times/'
+* `/api/feeds/{feed_pk}/stop-times/{pk}/'
+* `/api/feeds/{feed_pk}/services/'
+* `/api/feeds/{feed_pk}/services/{service_id}/'
+* `/api/feeds/{feed_pk}/service-dates/'
+* `/api/feeds/{feed_pk}/service-dates/{pk}/'
+* `/api/feeds/{feed_pk}/trips/'
+* `/api/feeds/{feed_pk}/trips/{trip_id}/'
+* `/api/feeds/{feed_pk}/services/{service_service_id}/service-dates/'
+* `/api/feeds/{feed_pk}/services/{service_service_id}/service-dates/{pk}/'
+* `/api/feeds/{feed_pk}/routes/{route_route_id}/trips/'
+* `/api/feeds/{feed_pk}/routes/{route_route_id}/trips/{trip_id}/'
+* `/api/feeds/{feed_pk}/stops/{stop_stop_id}/stop-times/'
+* `/api/feeds/{feed_pk}/stops/{stop_stop_id}/stop-times/{pk}/'
+* `/api/feeds/{feed_pk}/trips/{trip_trip_id}/stop-times/'
+* `/api/feeds/{feed_pk}/trips/{trip_trip_id}/stop-times/{pk}/'
+* `/api/feeds/{feed_pk}/stops-near/{x}/{y}/'
+* `/api/feeds/{feed_pk}/stops-near.geojson/{x}/{y}/'
+* `/api/feeds/{feed_pk}/services-active/{year}-{month}-{day}/'
+* `/api/feeds/{feed_pk}/services-active-today/'
+* `/api/feeds/{feed_pk}/trips-active/{year}-{month}-{day}/'
+* `/api/feeds/{feed_pk}/trips-active-today/'
+* `/api/feeds/{feed_pk}/stops-active/{year}-{month}-{day}/'
+* `/api/feeds/{feed_pk}/stops-active-today/'
+* `/api/feeds/{feed_pk}/stops/{stop_stop_id}/stop-times-active/{year}-{month}-{day}/'
+* `/api/feeds/{feed_pk}/stops/{stop_stop_id}/stop-times-active-today/'
+* `/api/feeds/{feed_pk}/stop-times-active/{year}-{month}-{day}/'
+* `/api/feeds/{feed_pk}/stop-times-active-today/'
 
 
-#### Routes:
 
-* `/api/feeds/<feed-id>/routes/`
-* `/api/feeds/<feed-id>/routes/<route-id>/`
-* `/api/feeds/<feed-id>/routes.geojson/`
-* `/api/feeds/<feed-id>/routes.geojson/<route-id>/`
-* `/api/feeds/<feed-id>/routes/_rtype`: get the values of the field "rtype" present in db for a given feed.
+***
 
 
-#### Trips:
+### Use note & Example
 
-* `/api/feeds/<feed-id>/routes/<route-id>/trips/`: trips for a route
-* `/api/feeds/<feed-id>/trips/`: trips for a feed (all routes)
-
-
-#### Stops
-
-* `/api/feeds/<feed-id>/stops/`
-* `/api/feeds/<feed-id>/stops/<stop-id>/`
-* `/api/feeds/<feed-id>/stops.geojson/`
-* `/api/feeds/<feed-id>/stops.geojson/<stop-id>/`
-
-### SEARCH API
-#### Stops search
-Show stops with distance from a given point less than a given radius, in km (defaults to 1km)
+Stops search show stops with distance from a given point less than a given radius, in km (defaults to 1km)
 
 * `/api/stops-near/<x>/<y>/[?radius=<radius>][&feed=<feed-id>]`: lists all stops near (x,y), with distance less than radius (in km, default=1), optionally filtering by feed id.
 * `/api/stops-near.geojson/<x>/<y>/[?radius=<radius>][&feed=<feed-id>]`: same as previous, with geojson results (not paginated)
@@ -70,8 +127,14 @@ Show stops with distance from a given point less than a given radius, in km (def
 Show services active on a particular date
 * `/api/services-active/<year>-<month>-<day>/[?feed=<feed-id>]`
 
+
 #### Active trips
 Show trips active on a particular date (trips which service is active)
 
 * `/api/trips-active/<year>-<month>-<day>/[?service__feed=<feed-id>]`
+
+
+
+
+
 
