@@ -48,16 +48,16 @@ It provides a REST API to query gtfs data.
 * `/api/feeds-info/{pk}/`
 
 
-### TODO
-
-Shapes, fare_attributes, fare_rules, frequencies, transfer, 
+***
 
 
-### Other (non le ho capite)
+### trajectories
 * `/api/trajectories/{year}-{month}-{day}:{hour}/{bbox}/`
 * `/api/trajectories-now/{bbox}/`
 * `/api/trajectories-today/{hour}/{bbox}/`
 
+
+***
 
 
 #### Detail on specific Feed:
