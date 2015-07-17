@@ -14,10 +14,8 @@ It provides a REST API to query gtfs data.
 ### Stops
 * `/api/stops/`
 * `/api/rstops/{pk}/`
-
 * `/api/stops-active/{year}-{month}-{day}/`
 * `/api/stops-active-today/`
-
 * `/api/stops-near/{x}/{y}/`
 * `/api/stops-near.geojson/{x}/{y}/`
 
@@ -28,7 +26,6 @@ It provides a REST API to query gtfs data.
 ### Trips
 * `/api/trips/`
 * `/api/trips/{pk}/`
-
 * `/api/trips-active/{year}-{month}-{day}/`
 * `/api/trips-active-today/`
 
@@ -39,7 +36,6 @@ It provides a REST API to query gtfs data.
 ### Calendar
 * `/api/services/`
 * `/api/services/{pk}/`
-
 * `/api/services-active/{year}-{month}-{day}/`
 * `/api/services-active-today/`
 
@@ -55,6 +51,7 @@ It provides a REST API to query gtfs data.
 ### TODO
 
 Shapes, fare_attributes, fare_rules, frequencies, transfer, 
+
 
 ### Other (non le ho capite)
 * `/api/trajectories/{year}-{month}-{day}:{hour}/{bbox}/`
